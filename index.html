@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chúc Mừng Năm Mới 2027 - Happy New Year</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red-dark:#5c0000;
+  --red-main:#a30f1a;
+  --red-light:#d92534;
+  --gold:#ffd766;
+  --gold-bright:#fff2b2;
+  --gold-deep:#d4941e;
+  --ink:#4a1a0d;
+  --script:'Dancing Script','Segoe Script',cursive;
+  --body:'Be Vietnam Pro','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{
+  height:100%;overflow:hidden;background:var(--red-dark);
+  font-family:var(--body);color:#fff;touch-action:manipulation;
+  user-select:none;-webkit-user-select:none;
+}
+body{
+  background:
+    radial-gradient(80% 50% at 50% 25%, rgba(255,190,60,0.22) 0%, transparent 70%),
+    linear-gradient(180deg,#520408 0%,#8c0d17 45%,#b51722 80%,#7a0a12 100%);
+}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:1;display:block;pointer-events:none}
+
+/* ===== Màn hình chào / Mở quà ===== */
+#intro{
+  position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;
+  background:radial-gradient(circle at 50% 35%, rgba(190,25,35,0.96) 0%, rgba(92,4,10,0.98) 70%);
+  transition:opacity .8s ease, visibility .8s ease;
+}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 18px;border-radius:999px;
+  background:rgba(255,215,102,0.16);border:1px solid rgba(255,215,102,0.55);
+  color:var(--gold-bright);font-size:13px;font-weight:600;letter-spacing:1.2px;
+  animation:pulseGlow 2.2s ease-in-out infinite;
+}
+@keyframes pulseGlow{
+  50%{transform:scale(1.04);box-shadow:0 0 18px rgba(255,215,102,0.4)}
+}
+#intro h1{
+  font:700 clamp(38px,10vw,58px)/1.12 var(--script);
+  color:var(--gold-bright);
+  text-shadow:0 0 22px rgba(255,200,70,0.65),0 3px 6px rgba(60,0,0,0.6);
+}
+.year-tag{
+  font-size:clamp(22px,6vw,32px);font-weight:700;letter-spacing:6px;
+  color:var(--gold);text-shadow:0 2px 12px rgba(255,180,40,0.5);
+}
+.to-box{
+  padding:8px 20px;border-radius:12px;
+  background:rgba(255,255,255,0.1);border:1px dashed rgba(255,215,102,0.55);
+  font-size:15px;color:#fff7e0;max-width:90vw;
+}
+.to-box strong{color:var(--gold-bright);font-weight:700}
+.open-btn{
+  margin-top:8px;padding:14px 32px;border-radius:999px;border:2px solid var(--gold-bright);
+  background:linear-gradient(135deg,#ffd766 0%,#e09b1a 100%);
+  color:#5c1104;font:700 16px var(--body);cursor:pointer;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4),0 0 20px rgba(255,215,102,0.45);
+  transition:transform .2s, box-shadow .2s;
+}
+.open-btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 14px 34px rgba(0,0,0,0.45),0 0 28px rgba(255,215,102,0.65)}
+.open-btn:active{transform:scale(0.97)}
+
+/* ===== Khung cảnh chính ===== */
+#main{position:fixed;inset:0;z-index:5;opacity:0;transition:opacity 1s ease;pointer-events:none}
+#main.show{opacity:1;pointer-events:auto}
+.lantern-row{
+  position:absolute;top:-6px;left:0;right:0;display:flex;justify-content:space-around;
+  pointer-events:none;padding:0 10px;
+}
+.lantern{
+  font-size:clamp(30px,8vw,46px);filter:drop-shadow(0 6px 14px rgba(255,180,50,0.6));
+  transform-origin:top center;animation:sway 3.6s ease-in-out infinite;
+}
+.lantern:nth-child(2){animation-delay:-1.2s}
+.lantern:nth-child(3){animation-delay:-2.1s}
+.lantern:nth-child(4){animation-delay:-0.6s}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+
+.hero{
+  position:absolute;top:14vh;left:0;right:0;text-align:center;padding:0 16px;pointer-events:none;
+}
+.hero h2{
+  font:700 clamp(36px,9.5vw,58px)/1.18 var(--script);
+  color:var(--gold-bright);
+  text-shadow:0 0 22px rgba(255,195,60,0.7),0 3px 8px rgba(60,0,0,0.55);
+}
+.hero .sub{
+  margin-top:8px;font-size:clamp(13px,3.6vw,16px);font-weight:500;
+  color:#ffe9a8;letter-spacing:2px;text-transform:uppercase;
+  text-shadow:0 2px 6px rgba(0,0,0,0.45);
+}
+.hero .tagline{
+  margin-top:12px;font-size:clamp(14px,3.8vw,17px);color:#fff2dc;font-weight:300;
+  text-shadow:0 1px 4px rgba(0,0,0,0.5);
+}
+
+/* ===== Bao lì xì ===== */
+#lixi-wrap{
+  position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 7vh);
+  transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;
+}
+#hint{
+  font-size:14px;color:var(--gold-bright);font-weight:400;
+  text-shadow:0 2px 6px rgba(0,0,0,0.55);animation:blink 2s ease-in-out infinite;
+}
+@keyframes blink{50%{opacity:0.55}}
+#lixi{
+  width:118px;height:162px;border-radius:14px;position:relative;cursor:pointer;
+  background:linear-gradient(160deg,#e0202b 0%,#9e0b14 100%);
+  border:2px solid var(--gold);
+  box-shadow:0 14px 36px rgba(0,0,0,0.55),0 0 24px rgba(255,215,102,0.35);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  animation:float 3s ease-in-out infinite;transition:transform .25s ease;
+}
+#lixi:hover{transform:scale(1.06) rotate(-2deg)}
+@keyframes float{50%{transform:translateY(-10px)}}
+#lixi::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:44px;
+  background:linear-gradient(180deg,#ff3b47 0%,#b8111c 100%);
+  border-radius:12px 12px 50% 50%;border-bottom:2px solid var(--gold);
+}
+#lixi .coin{
+  width:46px;height:46px;border-radius:50%;position:relative;z-index:2;margin-top:6px;
+  background:radial-gradient(circle at 35% 35%,#fff6c2,#f2b729 65%,#b8780b);
+  border:2px solid #fff2b2;display:grid;place-items:center;
+  color:#7a1c00;font:700 20px var(--body);box-shadow:0 4px 12px rgba(0,0,0,0.35);
+}
+#lixi .lbl{
+  font:700 18px var(--script);color:var(--gold-bright);position:relative;z-index:2;
+}
+
+/* ===== Modal Thiệp chúc Tết ===== */
+#modal{
+  position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+  padding:18px;background:rgba(45,4,8,0.82);backdrop-filter:blur(5px);
+  opacity:0;visibility:hidden;transition:opacity .4s ease, visibility .4s ease;
+}
+#modal.open{opacity:1;visibility:visible}
+.card{
+  position:relative;width:min(94vw,450px);max-height:86vh;overflow-y:auto;
+  border-radius:16px;padding:34px 26px 26px;color:var(--ink);
+  background:
+    radial-gradient(circle at top right, rgba(255,215,102,0.28), transparent 45%),
+    linear-gradient(160deg,#fffaf0 0%,#ffecc7 100%);
+  border:2px solid var(--gold-deep);
+  box-shadow:0 24px 60px rgba(0,0,0,0.65),0 0 0 4px rgba(163,15,26,0.6);
+  transform:translateY(40px) scale(0.92);transition:transform .5s cubic-bezier(.2,1.25,.3,1);
+  user-select:text;-webkit-user-select:text;
+}
+#modal.open .card{transform:none}
+.card .x{
+  position:absolute;right:12px;top:10px;width:34px;height:34px;border:0;border-radius:50%;
+  background:rgba(163,15,26,0.12);color:#a30f1a;font-size:18px;cursor:pointer;
+  display:grid;place-items:center;
+}
+.card h3{
+  font:700 31px/1.2 var(--script);color:#a30f1a;text-align:center;
+  border-bottom:1.5px dashed rgba(163,15,26,0.3);padding-bottom:10px;margin-bottom:14px;
+}
+.card p{font-size:15px;line-height:1.85;margin-bottom:12px;color:#4a1a0d}
+.wishes-list{
+  list-style:none;margin:10px 0 14px;display:grid;gap:8px;
+  background:rgba(163,15,26,0.06);padding:12px 14px;border-radius:10px;
+  border-left:3px solid #c01824;
+}
+.wishes-list li{font-size:14.5px;color:#6e1414;font-weight:500}
+.card .sign{
+  font:700 23px var(--script);color:#a30f1a;text-align:right;margin-top:14px;
+}
+.actions{
+  margin-top:18px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
+}
+.btn-action{
+  border:none;border-radius:999px;padding:9px 18px;cursor:pointer;
+  font:600 13.5px var(--body);background:#a30f1a;color:#fff7e0;
+  transition:background .2s;
+}
+.btn-action:hover{background:#7d0a12}
+#toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:rgba(60,4,8,0.95);color:var(--gold-bright);padding:10px 22px;
+  border-radius:999px;font-size:13.5px;border:1px solid rgba(255,215,102,0.5);
+  opacity:0;pointer-events:none;transition:all .3s ease;z-index:90;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<!-- Màn hình chào -->
+<div id="intro">
+  <div class="badge">✨ HAPPY NEW YEAR 2027 ✨</div>
+  <h1>Chúc Mừng Năm Mới</h1>
+  <div class="year-tag">2027</div>
+  <div class="to-box">Dành tặng: <strong id="to-name">Tất Cả Mọi Người</strong></div>
+  <button class="open-btn" id="openBtn">🧧 Mở Lời Chúc Năm Mới</button>
+</div>
+
+<!-- Khung cảnh chính -->
+<div id="main">
+  <div class="lantern-row">
+    <div class="lantern">🏮</div>
+    <div class="lantern">🏮</div>
+    <div class="lantern">🏮</div>
+    <div class="lantern">🏮</div>
+  </div>
+
+  <div class="hero">
+    <h2>An Khang · Thịnh Vượng</h2>
+    <div class="sub">Happy New Year 2027</div>
+    <div class="tagline">Vạn Sự Như Ý · Tấn Tài Tấn Lộc · Bình An Hạnh Phúc</div>
+  </div>
+
+  <div id="lixi-wrap">
+    <div id="hint">Chạm vào bao lì xì để mở thiệp chúc 🧧</div>
+    <div id="lixi" title="Mở lì xì">
+      <div class="coin">福</div>
+      <div class="lbl">Lì Xì 2027</div>
+    </div>
+  </div>
+</div>
+
+<!-- Thiệp chúc Tết -->
+<div id="modal">
+  <div class="card">
+    <button class="x" id="closeBtn" aria-label="Đóng">✕</button>
+    <h3 id="cardTitle">Chúc Mừng Năm Mới 2027</h3>
+    <p id="p1"></p>
+    <ul class="wishes-list">
+      <li>🌸 <strong>Sức khỏe:</strong> Dồi dào, bình an, năng lượng tràn đầy.</li>
+      <li>💰 <strong>Tài lộc:</strong> Phát tài phát lộc, công việc thuận lợi hanh thông.</li>
+      <li>🎓 <strong>Học tập & Sự nghiệp:</strong> Đạt nhiều thành tựu rực rỡ, vươn xa hơn nữa.</li>
+      <li>❤️ <strong>Gia đình & Tình cảm:</strong> Ấm êm, sum vầy, ngập tràn tiếng cười.</li>
+    </ul>
+    <p id="p2"></p>
+    <div class="sign">Happy New Year 2027 ✨</div>
+    <div class="actions">
+      <button class="btn-action" id="copyBtn">📋 Sao chép link gửi mọi người</button>
+      <button class="btn-action" id="boomBtn">🎆 Bắn pháo hoa</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast">Đã sao chép link chúc Tết!</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// Hỗ trợ cá nhân hóa qua URL: ?name=Tên+Người+Nhận
+const params = new URLSearchParams(window.location.search);
+const customName = (params.get('name') || '').trim();
+const displayName = customName || 'Tất Cả Mọi Người';
+
+$('to-name').textContent = displayName;
+$('cardTitle').textContent = customName ? `Chúc Tết ${customName}` : 'Chúc Mừng Năm Mới 2027';
+$('p1').textContent = `Nhân dịp năm mới 2027, xin gửi đến ${displayName} những lời chúc tốt đẹp, ấm áp và chân thành nhất!`;
+$('p2').textContent = `Mong rằng năm mới sẽ mở ra thật nhiều cơ hội mới, niềm vui mới và những kỷ niệm đáng nhớ. Chúc ${displayName} một năm thật rực rỡ và viên mãn!`;
+
+// Chuyển màn hình
+$('openBtn').onclick = () => {
+  $('intro').classList.add('hide');
+  $('main').classList.add('show');
+  for (let i = 0; i < 4; i++) setTimeout(() => spawnFirework(), i * 280);
+};
+
+// Mở/đóng thiệp
+$('lixi').onclick = () => {
+  $('modal').classList.add('open');
+  spawnFirework();
+};
+$('closeBtn').onclick = () => $('modal').classList.remove('open');
+$('modal').onclick = e => { if (e.target === $('modal')) $('modal').classList.remove('open'); };
+
+// Sao chép link
+function showToast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+$('copyBtn').onclick = () => {
+  const url = window.location.href;
+  navigator.clipboard.writeText(url)
+    .then(() => showToast('Đã sao chép link chúc Tết!'))
+    .catch(() => prompt('Sao chép link dưới đây:', url));
+};
+$('boomBtn').onclick = () => {
+  for (let i = 0; i < 5; i++) setTimeout(() => spawnFirework(), i * 180);
+};
+
+// ===== Hiệu ứng pháo hoa & hoa mai/đào rơi =====
+const cv = $('fx'), ctx = cv.getContext('2d');
+let W = 0, H = 0, dpr = 1;
+const particles = [];
+const petals = [];
+const colors = ['#ffd766', '#ffec99', '#ff5e6c', '#ff9a3c', '#ffffff', '#ff85b3'];
+
+function resize() {
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+resize();
+window.addEventListener('resize', resize);
+
+for (let i = 0; i < 28; i++) {
+  petals.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    r: 3 + Math.random() * 4.5,
+    vy: 0.7 + Math.random() * 1.1,
+    vx: -0.4 + Math.random() * 0.8,
+    ang: Math.random() * Math.PI * 2,
+    spin: (Math.random() - 0.5) * 0.04,
+    color: Math.random() > 0.45 ? '#ffd447' : '#ff99b9'
+  });
+}
+
+function spawnFirework(x, y) {
+  const cx = x ?? (W * 0.15 + Math.random() * W * 0.7);
+  const cy = y ?? (H * 0.12 + Math.random() * H * 0.42);
+  const count = 36 + Math.floor(Math.random() * 20);
+  const baseColor = colors[Math.floor(Math.random() * colors.length)];
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
+    const speed = 1.6 + Math.random() * 3.8;
+    particles.push({
+      x: cx, y: cy,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 1,
+      decay: 0.012 + Math.random() * 0.015,
+      size: 1.8 + Math.random() * 2.2,
+      color: Math.random() > 0.25 ? baseColor : '#fff7d6'
+    });
+  }
+}
+
+setInterval(() => {
+  if (document.visibilityState === 'visible') spawnFirework();
+}, 1800);
+
+window.addEventListener('pointerdown', e => {
+  if (e.target.closest('button') || e.target.closest('#lixi') || e.target.closest('.card')) return;
+  spawnFirework(e.clientX, e.clientY);
+});
+
+function loop() {
+  ctx.clearRect(0, 0, W, H);
+
+  // Hoa mai & hoa đào rơi
+  for (const p of petals) {
+    p.x += p.vx + Math.sin(p.ang) * 0.35;
+    p.y += p.vy;
+    p.ang += p.spin;
+    if (p.y > H + 10) { p.y = -10; p.x = Math.random() * W; }
+    if (p.x < -10) p.x = W + 10;
+    if (p.x > W + 10) p.x = -10;
+
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.ang);
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = 0.85;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, p.r, p.r * 0.62, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Pháo hoa
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const pt = particles[i];
+    pt.x += pt.vx;
+    pt.y += pt.vy;
+    pt.vy += 0.045;
+    pt.vx *= 0.985;
+    pt.life -= pt.decay;
+    if (pt.life <= 0) {
+      particles.splice(i, 1);
+      continue;
+    }
+    ctx.save();
+    ctx.globalAlpha = pt.life;
+    ctx.fillStyle = pt.color;
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>
