@@ -195,6 +195,14 @@ body{
   opacity:0;pointer-events:none;transition:all .3s ease;z-index:90;
 }
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#snd{
+  position:fixed;right:14px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:60;
+  width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,215,102,0.6);
+  background:rgba(92,4,10,0.55);color:var(--gold-bright);font-size:18px;cursor:pointer;
+  display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px);
+  box-shadow:0 4px 14px rgba(0,0,0,0.35);
+}
+#snd.show{display:flex}
 </style>
 </head>
 <body>
@@ -255,6 +263,7 @@ body{
 </div>
 
 <div id="toast">Đã sao chép link chúc Tết!</div>
+<button id="snd" aria-label="Bật/tắt nhạc">🔊</button>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -269,10 +278,47 @@ $('cardTitle').textContent = customName ? `Chúc Tết ${customName}` : 'Chúc M
 $('p1').textContent = `Nhân dịp năm mới 2027, xin gửi đến ${displayName} những lời chúc tốt đẹp, ấm áp và chân thành nhất!`;
 $('p2').textContent = `Mong rằng năm mới sẽ mở ra thật nhiều cơ hội mới, niềm vui mới và những kỷ niệm đáng nhớ. Chúc ${displayName} một năm thật rực rỡ và viên mãn!`;
 
+// Nhạc nền chúc Tết (music.mp3)
+const music = new Audio('music.mp3');
+music.loop = true;
+music.volume = 0.8;
+music.preload = 'auto';
+let musicOn = true;
+const sndBtn = $('snd');
+
+function playMusic() {
+  music.play().then(() => {
+    musicOn = true;
+    sndBtn.textContent = '🔊';
+  }).catch(() => {
+    musicOn = false;
+    sndBtn.textContent = '🔇';
+  });
+}
+
+sndBtn.onclick = (e) => {
+  e.stopPropagation();
+  if (music.paused) {
+    playMusic();
+  } else {
+    music.pause();
+    musicOn = false;
+    sndBtn.textContent = '🔇';
+  }
+};
+
+document.addEventListener('visibilitychange', () => {
+  if (!sndBtn.classList.contains('show')) return;
+  if (document.hidden) music.pause();
+  else if (musicOn) playMusic();
+});
+
 // Chuyển màn hình
 $('openBtn').onclick = () => {
   $('intro').classList.add('hide');
   $('main').classList.add('show');
+  sndBtn.classList.add('show');
+  playMusic();
   for (let i = 0; i < 4; i++) setTimeout(() => spawnFirework(), i * 280);
 };
 
